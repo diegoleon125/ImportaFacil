@@ -89,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
                                     <div class="small text-uppercase text-secondary fw-bold">Por Mayor</div>
                                     <div class="h4 fw-bold text-success-dark mb-0">${precioFormateado}</div>
                                 </div>
-                                <!-- 🔥 CORRECCIÓN AQUÍ: href dinámico seguro y data-id asignado de manera correcta -->
                                 <a href="/comparar?id=${prod.id_producto}" data-id="${prod.id_producto}" class="btn btn-success px-3 py-2 rounded-3 fw-bold d-flex align-items-center gap-1 btn-ver-detalles">
                                     Ver detalles <i class="bi bi-arrow-right small"></i>
                                 </a>

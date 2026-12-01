@@ -1,14 +1,14 @@
 -- ==============================================================
--- 1. TABLA: USUARIOS (Hashes 100% exactos calculados de tu Java)
+-- 1. TABLA: USUARIOS (Hashes BCrypt válidos)
 -- ==============================================================
 -- Contraseña 'Dieg_025'
-INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (1, 'Diego León', 'diegoleon6431@gmail.com', '34343639363536373566333033323335', '987654321', NOW());
+INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (1, 'Diego León', 'diegoleon6431@gmail.com', '$2a$10$CtjyjszppENk0c4UbH93MumUIEPJDm6S4jvLywNsn.YPiabcmm7z6', '987654321', NOW());
 
 -- Contraseña 'Thirsa_18'
-INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (2, 'Thirsa Alvarez', 'thirsa18utp@gmail.com', '353436383639373237333631356633313338', '999888777', NOW());
+INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (2, 'Thirsa Alvarez', '$2a$10$r0MEAoQXBUzPxngcmMux2uJor0osBnO/bbCYaFpS7ORcqqVbxAIKC', '999888777', NOW());
 
 -- Contraseña 'Danae_26'
-INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (3, 'Dana Quiñones', 'dana@gmail.com', '34343631366536313635356633323336', '987654567', NOW());
+INSERT INTO usuarios (id_usuario, nombre, correo, password, telefono, fecha_registro) VALUES (3, 'Dana Quiñones', 'dana@gmail.com', '$2a$10$Qv9whsuC2MDRjnwvSCaUsO3P5aV0OGeaJi2dei4GoCZ6XHikLXRke', '987654567', NOW());
 
 -- ==============================================================
 -- 2. TABLA: PERFILES_PREMIUM (Todo en una sola línea por registro)
@@ -43,6 +43,12 @@ INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) V
 INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (4, 3, 'Set de Ollas Antiadherentes 5 Piezas', 'Juego de ollas de aluminio con revestimiento de alta resistencia.', '/img/p4.webp');
 INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (5, 2, 'Casaca Impermeable Unisex', 'Casaca térmica ligera y resistente al agua.', '/img/p5.webp');
 INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (6, 2, 'Pack de 3 Polos Básicos Algodón', 'Polos de algodón 100% peruano, disponibles en varias tallas.', '/img/p6.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (7, 4, 'Set de Cuidado Facial', 'Set de productos para la limpieza e hidratación facial.', '/img/p7.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (8, 4, 'Loción Hidratante Corporal', 'Loción corporal para el cuidado e hidratación diaria de la piel.', '/img/p8.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (9, 5, 'Figura de Acción Iron Man', 'Figura articulada coleccionable de Iron Man.', '/img/p9.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (10, 5, 'Figura de Acción Doctor Doom', 'Figura articulada coleccionable de Doctor Doom.', '/img/p10.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (11, 5, 'Figura de Acción Capitán América', 'Figura articulada de Capitán América con escudo.', '/img/p11.webp');
+INSERT INTO productos (id_producto, id_categoria, nombre, descripcion, imagen) VALUES (12, 5, 'Muñeca Coleccionable', 'Muñeca coleccionable con diseño colorido y accesorios.', '/img/p12.webp');
 
 -- ==============================================================
 -- 6. TABLA INTERMEDIA: PROD_IMPORTADOR
@@ -62,3 +68,18 @@ INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, pre
 INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (13, 4, 5, 55.0, 200);
 INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (14, 4, 6, 35.0, 150);
 INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (15, 5, 6, 39.9, 90);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (16, 1, 7, 89.9, 50);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (17, 2, 7, 85.0, 35);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (18, 5, 7, 92.5, 60);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (19, 1, 8, 29.9, 80);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (20, 4, 8, 25.9, 120);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (21, 1, 9, 69.9, 40);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (22, 4, 9, 65.0, 65);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (23, 5, 9, 72.5, 25);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (24, 2, 10, 79.9, 30);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (25, 4, 10, 75.0, 45);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (26, 1, 11, 64.9, 55);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (27, 4, 11, 59.9, 70);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (28, 5, 11, 62.5, 40);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (29, 2, 12, 49.9, 60);
+INSERT INTO prod_importador (id_prod_importador, id_importador, id_producto, precio, stock) VALUES (30, 5, 12, 45.9, 90);

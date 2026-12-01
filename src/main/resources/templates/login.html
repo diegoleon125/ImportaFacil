@@ -26,10 +26,17 @@
                     <span th:text="${errorRegistro}">Mensaje de error de registro genérico</span>
                 </div>
                 
-                <div th:if="${errorLogin != null}" class="alert alert-danger border-0 rounded-3 small fw-medium mb-4 d-flex align-items-center gap-2">
+                <div th:if="${param.error != null}" class="alert alert-danger border-0 rounded-3 small fw-medium mb-4 d-flex align-items-center gap-2">
                     <i class="bi bi-exclamation-triangle-fill"></i>
-                    <span th:text="${errorLogin}">Mensaje de error genérico</span>
+                    <span>Correo o contraseña incorrectos. Inténtalo de nuevo.</span>
                 </div>
+
+                <div th:if="${param.logout != null}" class="alert alert-info border-0 rounded-3 small fw-medium mb-4 d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>Has cerrado sesión correctamente.</span>
+                </div>
+
+
 
                 <form id="formulario-login" th:action="@{/login}" method="POST" class="needs-validation" novalidate>
                     

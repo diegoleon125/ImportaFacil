@@ -4,7 +4,7 @@
     --color-success: #9ad2c2;
     --color-success-dark: color-mix(in srgb, var(--color-success), #000 15%);
     --color-success-light: color-mix(in srgb, var(--color-success), #fff 45%);
-
+    --color-success-focus: color-mix(in srgb, var(--color-success-dark) 25%, transparent);
     --color-primary: #121c2c;
     --color-gray-dark: #7a7a7a;
     --color-gray: #a0aec0;
@@ -102,6 +102,15 @@ body {
     border: 1px solid var(--color-success-dark) !important;
 }
 
+.btn-outline-success {
+    color: var(--color-success-dark) !important;
+    border: 1px solid var(--color-success) !important;
+    background-color: transparent !important;
+    &:hover, &:active, &.active {
+        background-color: var(--color-success) !important;
+        color: var(--color-primary) !important;
+    }
+}
 /* LINKS */
 .link {
     text-decoration: none !important;
@@ -183,10 +192,13 @@ body {
     
     &:focus-within {
         border-color: var(--color-success-dark) !important;
-        box-shadow: 0 0 0 0.25rem rgba(124, 189, 169, 0.25);
+        box-shadow: 0 0 0 0.25rem var(--color-success-focus);
     }
 }
 
+#input-buscador:focus {
+    box-shadow: 0 0 0 0.25rem var(--color-success-focus) !important;
+}
 /* CARDS */
 .card-dynamic {
     transition: transform 0.2s ease, box-shadow 0.2s ease;

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout :: head('style-global.css', 'Finalizar Compra')}"></head>
+    <body class="bg-light text-dark d-flex flex-column min-vh-100">
+
+        <!-- HEADER DE TU LAYOUT -->
+        <header th:replace="~{layout :: header}"></header>
+
+        <main class="container py-5 flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold"><i class="bi bi-credit-card me-2 text-primary"></i>Finalizar Compra</h2>
+                <a th:href="@{/carrito}" class="btn btn-outline-secondary rounded-3">
+                    <i class="bi bi-arrow-left me-1"></i>Volver al Carrito
+                </a>
+            </div>
+
+            <div th:if="${mensajeError}" class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${mensajeError}"></span>
+            </div>
+
+            <div class="row g-4">
+                <!-- Formulario de Envío y Pago -->
+                <div class="col-lg-7">
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-body p-4">
+                            <form th:action="@{/pagos/procesar}" method="post">
+                                
+                                <h5 class="fw-bold mb-3"><i class="bi bi-geo-alt me-2 text-primary"></i>1. Datos de Entrega</h5>
+                                <div class="mb-4">
+                                    <label for="direccionEnvio" class="form-label fw-semibold">Dirección exacta de envío</label>
+                                    <input type="text" class="form-control rounded-3" id="direccionEnvio" name="direccionEnvio" 
+                                        placeholder="Ej. Av. Próceres de la Independencia 1234, SJL - Lima" required>
+                                    <div class="form-text">Ingresa calle, número, referencia y distrito.</div>
+                                </div>
+
+                                <h5 class="fw-bold mb-3"><i class="bi bi-wallet2 me-2 text-primary"></i>2. Método de Pago</h5>
+                                <div class="mb-4">
+                                    <div class="form-check p-3 border rounded-3 mb-2">
+                                        <input class="form-check-input ms-1" type="radio" name="metodoPago" id="pagoTarjeta" value="Tarjeta de Crédito / Débito" checked>
+                                        <label class="form-check-label fw-semibold ms-2" for="pagoTarjeta">
+                                            <i class="bi bi-credit-card-2-front me-1 text-primary"></i> Tarjeta de Crédito o Débito
+                                        </label>
+                                    </div>
+                                    <div class="form-check p-3 border rounded-3 mb-2">
+                                        <input class="form-check-input ms-1" type="radio" name="metodoPago" id="pagoYape" value="Yape / Plin">
+                                        <label class="form-check-label fw-semibold ms-2" for="pagoYape">
+                                            <i class="bi bi-qr-code-scan me-1 text-success"></i> Billetera Digital (Yape / Plin)
+                                        </label>
+                                    </div>
+                                    <div class="form-check p-3 border rounded-3">
+                                        <input class="form-check-input ms-1" type="radio" name="metodoPago" id="pagoTransferencia" value="Transferencia Bancaria">
+                                        <label class="form-check-label fw-semibold ms-2" for="pagoTransferencia">
+                                            <i class="bi bi-bank me-1 text-secondary"></i> Transferencia Bancaria (BCP / Interbank)
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success w-100 btn-lg rounded-3 fw-bold">
+                                    <i class="bi bi-lock-fill me-1"></i> Confirmar y Pagar S/ <span th:text="${#numbers.formatDecimal(total, 1, 2)}"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Lateral de Productos -->
+                <div class="col-lg-5">
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">Detalle de tu Orden</h5>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li th:each="item : ${carrito.detalles}" class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <div>
+                                        <h6 class="my-0 fw-semibold" th:text="${item.prodImportador.producto.nombre}"></h6>
+                                        <small class="text-muted">
+                                            <span th:text="${item.prodImportador.importador.nombreEmpresa}"></span> | Cant: <span th:text="${item.cantidad}"></span>
+                                        </small>
+                                    </div>
+                                    <span class="fw-semibold" th:text="'S/ ' + ${#numbers.formatDecimal(item.prodImportador.precio * item.cantidad, 1, 2)}"></span>
+                                </li>
+                            </ul>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fs-5 fw-bold">Total Final:</span>
+                                <span class="fs-4 fw-bold text-success" th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER DE TU LAYOUT -->
+        <footer th:replace="~{layout :: footer}"></footer>
+
+    </body>
+</html>

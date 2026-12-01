@@ -2,6 +2,7 @@ package com.utp.ImportaFacil.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "prod_importador")
@@ -24,8 +25,8 @@ public class ProdImportador {
 
     @NotNull(message = "El precio es obligatorio.")
     @DecimalMin(value = "0.01", message = "El precio debe ser mayor a 0.")
-    @Column(nullable = false)
-    private double precio;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
 
     @NotNull(message = "El stock es obligatorio.")
     @Min(value = 0, message = "El stock no puede ser negativo.")
@@ -34,7 +35,7 @@ public class ProdImportador {
 
     public ProdImportador() {}
 
-    public ProdImportador(Long id, Importador importador, Producto producto, double precio, int stock) {
+    public ProdImportador(Long id, Importador importador, Producto producto, BigDecimal precio, int stock) {
         this.id = id;
         this.importador = importador;
         this.producto = producto;
@@ -51,8 +52,8 @@ public class ProdImportador {
     public Producto getProducto() { return producto; }
     public void setProducto(Producto producto) { this.producto = producto; }
 
-    public double getPrecio() { return precio; }
-    public void setPrecio(double precio) { this.precio = precio; }
+    public BigDecimal getPrecio() { return precio; }
+    public void setPrecio(BigDecimal precio) { this.precio = precio; }
 
     public int getStock() { return stock; }
     public void setStock(int stock) { this.stock = stock; }

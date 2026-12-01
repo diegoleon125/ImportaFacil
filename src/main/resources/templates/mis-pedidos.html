@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+    <head th:replace="~{layout :: head('style-global.css', 'Mis Pedidos')}"></head>
+    <body class="bg-light text-dark d-flex flex-column min-vh-100">
+
+        <!-- HEADER DE TU LAYOUT -->
+        <header th:replace="~{layout :: header}"></header>
+
+        <main class="container py-5 flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold"><i class="bi bi-bag-check me-2 text-primary"></i>Historial de Mis Pedidos</h2>
+                <a th:href="@{/productos}" class="btn btn-outline-success rounded-3">
+                    <i class="bi bi-shop me-1"></i>Ir al Catálogo
+                </a>
+            </div>
+
+            <!-- Alerta de confirmación tras realizar un pago -->
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><span th:text="${mensajeExito}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Sin pedidos registrados -->
+            <div th:if="${#lists.isEmpty(pedidos)}" class="card shadow-sm border-0 rounded-4 text-center py-5">
+                <div class="card-body">
+                    <i class="bi bi-receipt-cutoff display-1 text-muted mb-3"></i>
+                    <h4 class="fw-bold">Aún no tienes pedidos realizados</h4>
+                    <p class="text-muted">Cuando completes una compra desde tu carrito, aparecerá aquí con todo su detalle.</p>
+                    <a th:href="@{/productos}" class="btn btn-success px-4 py-2 rounded-3 fw-bold mt-2">Explorar Productos</a>
+                </div>
+            </div>
+
+            <!-- Lista de Pedidos -->
+            <div th:unless="${#lists.isEmpty(pedidos)}" class="d-flex flex-column gap-4">
+                <div th:each="pedido : ${pedidos}" class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                    
+                    <!-- Cabecera del Pedido -->
+                    <div class="card-header bg-white border-bottom p-4">
+                        <div class="row align-items-center gy-2">
+                            <div class="col-md-3">
+                                <small class="text-muted text-uppercase fw-bold d-block">Pedido N°</small>
+                                <span class="fs-5 fw-bold text-primary" th:text="'#' + ${pedido.id}"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted text-uppercase fw-bold d-block">Fecha de Compra</small>
+                                <span class="fw-medium" th:text="${#temporals.format(pedido.fechaPedido, 'dd/MM/yyyy HH:mm')}"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted text-uppercase fw-bold d-block">Método de Pago</small>
+                                <span class="fw-medium" th:text="${pedido.metodoPago}"></span>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <span class="badge bg-success px-3 py-2 rounded-pill fs-6" th:text="${pedido.estado}"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalle de Productos del Pedido -->
+                    <div class="card-body p-4">
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Importador</th>
+                                        <th>Precio Unit.</th>
+                                        <th class="text-center">Cantidad</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="det : ${pedido.detalles}">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img th:src="@{${det.prodImportador.producto.imagen}}" 
+                                                    alt="Producto" class="rounded-2 me-2" 
+                                                    style="width: 40px; height: 40px; object-fit: cover;">
+                                                <span class="fw-semibold" th:text="${det.prodImportador.producto.nombre}"></span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info text-dark" th:text="${det.prodImportador.importador.nombreEmpresa}"></span>
+                                        </td>
+                                        <td th:text="'S/ ' + ${#numbers.formatDecimal(det.precioUnitario, 1, 2)}"></td>
+                                        <td class="text-center" th:text="${det.cantidad}"></td>
+                                        <td class="text-end fw-semibold" th:text="'S/ ' + ${#numbers.formatDecimal(det.subtotal, 1, 2)}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pie del Pedido: Dirección y Total -->
+                    <div class="card-footer bg-light p-3 px-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                        <div class="small text-muted">
+                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                            <strong>Enviado a:</strong> <span th:text="${pedido.direccionEnvio}"></span>
+                        </div>
+                        <div>
+                            <span class="text-muted me-2">Total Pagado:</span>
+                            <span class="fs-5 fw-bold text-success" th:text="'S/ ' + ${#numbers.formatDecimal(pedido.total, 1, 2)}"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER DE TU LAYOUT -->
+        <footer th:replace="~{layout :: footer}"></footer>
+
+    </body>
+</html>
